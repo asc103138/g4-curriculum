@@ -1,8 +1,11 @@
 # 交接與進度記錄 (handoff.md)
 
 ## 專案狀態
-- **日期**：2026-11-21
+- **日期**：2026-12-07
 - **目前進度**：
+  - **跨平台 Google Drive 期末課習同步與全冊語料庫建置完成**：
+    - 更新 [`scripts/sync_curriculum_progress.py`](./scripts/sync_curriculum_progress.py)，支援 Windows 端 Google Drive (`G:\我的雲端硬碟\115四上期末教材` / `115四上教材`) 與 macOS 雙平台自動路徑檢索。
+    - 完成全套期末課本與習作 PDF 同步至本機隔離目錄（國語 L07～L12 及生字表 16 份、數學 Ch06～Ch10 14 份、社會 1-1～4-3 42 份），並重建 `.cache/textbook_corpus.json`（累計 135 份真實教材 PDF、238,515 字完整語料，國/數/社期中與期末覆蓋率皆達 100%）。
   - **完成四上期末全科課習 PDF 官網實測下載、對稱資料夾建置與 L07～L12 官方生字真理辭典補齊 (v4.4)**：
     - 透過 Ego Lite 直接從三家出版社官方備課網站下載四上期末全部課本與習作 PDF（共 41 份：翰林國語課本 10 份＋習作 9 份、南一數學課本 6 份＋習作 6 份、康軒社會課本 5 份＋習作 5 份），比照期中考結構建立對稱本地資料夾（`115四上期末國語課習/`、`115四上期末數學課習/`、`115四上期末社會課習/`，已由 `.gitignore` 嚴格隔離版權原檔）。
     - 從官方 `20-115國小國語4上課本-生字表.pdf` 轉圖逐字視覺校對（修正 7 處 PDF 字型錯碼），補齊 L07～L12 共 **87 個正式期末生字**、核心詞彙與句型至 [`scripts/build_lexicon.py`](./scripts/build_lexicon.py)，並重新產出 [`references/g4_genuine_textbook_lexicon.json`](./references/g4_genuine_textbook_lexicon.json) 與 [`references/g4_genuine_textbook_lexicon.md`](./references/g4_genuine_textbook_lexicon.md)。

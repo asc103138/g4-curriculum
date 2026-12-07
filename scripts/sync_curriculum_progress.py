@@ -26,33 +26,43 @@ LOCAL_TEXTBOOK_DIRS = {
     "social": WORKSPACE_ROOT / "115社會課習"
 }
 
-# 雲端硬碟與本機優先精確路徑
+# 雲端硬碟與本機優先精確路徑（支援 Windows G:\ 與 macOS CloudStorage）
 KNOWN_STAGE_DIRS = {
     "chinese": {
         "final": [
+            Path(r"G:\我的雲端硬碟\115四上期末教材\國語課習"),
+            Path(r"G:\我的雲端硬碟\115四上教材\115四上期末國語課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上期末國語課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上國課習"),
         ],
         "midterm": [
+            Path(r"G:\我的雲端硬碟\115四上期中國語\115四上國課習"),
+            Path(r"G:\我的雲端硬碟\115四上教材\115四上國課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上國課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上期中國語/01_教材原始資源")
         ]
     },
     "math": {
         "final": [
+            Path(r"G:\我的雲端硬碟\115四上期末教材\數學課習"),
+            Path(r"G:\我的雲端硬碟\115四上教材\115四上數課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上期末數學課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上數課習"),
         ],
         "midterm": [
+            Path(r"G:\我的雲端硬碟\115四上教材\115四上數課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上數課習"),
         ]
     },
     "social": {
         "final": [
+            Path(r"G:\我的雲端硬碟\115四上期末教材\社會課習"),
+            Path(r"G:\我的雲端硬碟\115四上教材\115四上社會課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上期末社會課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上社會課習"),
         ],
         "midterm": [
+            Path(r"G:\我的雲端硬碟\115四上教材\115四上社會課習"),
             Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材/115四上社會課習"),
         ]
     }
@@ -60,6 +70,8 @@ KNOWN_STAGE_DIRS = {
 
 # 備用廣泛搜尋根目錄（限制淺層，排除 .Trash / .tmp）
 GDRIVE_CANDIDATE_ROOTS = [
+    Path(r"G:\我的雲端硬碟\115四上期末教材"),
+    Path(r"G:\我的雲端硬碟\115四上教材"),
     Path("/Users/tunyuan/Library/CloudStorage/GoogleDrive-asc103138@st.tc.edu.tw/我的雲端硬碟/115四上教材"),
     Path.home() / "anti",
     Path.home() / "Downloads"
