@@ -1,7 +1,38 @@
-# 交接與進度記錄 (handoff.md)
+# 交接紀錄 (Handoff) - 2026-12-08
 
-## 專案狀態
-- **日期**：2026-12-07
+## 1. 今日完成事項
+- 依據新版 `antigravity-workflow`（Antigravity 2 版）專案初始化標準，重新盤點並整理本專案管理架構：
+  - 更新 [`AGENTS.md`](./AGENTS.md)：補齊「開發中記憶紀律（Memory Discipline）」、開工高頻教訓載入規則、學生個資代號規範及收工確認流程，並完整保留四年級專屬三階審查強制規範（v4.1+）。
+  - 重構 [`handoff.md`](./handoff.md)：導入標準五大區塊（今日完成、即時決策紀錄、Lesson 行為教訓、版本控制狀態、下一步建議），並將過往開發歷程整理至下方歸檔區，同時提煉出關鍵架構決策與避坑教訓。
+  - 檢查並補強 [`.gitignore`](./.gitignore)：補齊 `node_modules/`、`credentials.json`、`token.json` 等忽略規則，維持課習 PDF 原檔與本機憑證隔離。
+
+## 2. 即時決策紀錄（Fact：結論＋原因＋檔案）
+- [2026-12-08] **依 `antigravity-workflow` 規範重整專案骨架，採「盤點補缺口、保留既有審查規則」原則** — 避免覆蓋既有的四年級三階審查機制與歷史脈絡（相關檔案：`AGENTS.md`、`handoff.md`、`.gitignore`）
+- [2026-12-07] **支援 Windows/macOS 雙平台 Google Drive 自動路徑檢索並重建全冊語料庫** — 達成國/數/社期中與期末覆蓋率 100%（相關檔案：`scripts/sync_curriculum_progress.py`）
+- [2026-11-21] **建立三層教材自動補齊漏斗（本地目錄 → Google Drive → Ego Lite 電子書平台）** — 透過持久瀏覽器 Profile 保存出版社登入 Session，免除重複登入並避免硬編碼帳密（相關檔案：`scripts/ego_ebook_fetcher.py`、`config/ebook_sources.json`）
+- [2026-11-21] **將官方生字表轉圖視覺校對後納入真理辭典** — 修正 PDF 直接抽字的 7 處字型錯碼，確保 `--stage final` 嚴格鎖定 87 個期末生字（相關檔案：`scripts/build_lexicon.py`、`references/g4_genuine_textbook_lexicon.json`）
+- [2026-11-15] **依期中／期末階段嚴格切片隔離語料庫與生字表** — 防止期中試卷混入未來課次詞彙或超綱生字（相關檔案：`scripts/check_curriculum.py`、`scripts/sync_curriculum_progress.py`）
+- [2026-10-04] **改採本機真實 PDF 語料逐字 Substring 比對與全文本實體驗證** — 杜絕 AI 憑印象產生的幻覺審查與選項、填空超綱問題（相關檔案：`scripts/check_curriculum.py`）
+
+## 3. Lesson 行為教訓（觸發情境＋規則＋後果）
+- [x1] **使用 Python 正則表達式處理中文分詞或題幹比對時**：禁止直接依賴 `\w` 切分詞彙，必須明確處理中文字符邊界與滑動視窗（否則會誤判中文導致語句切分失效與漏檢超綱詞）。
+- [x1] **從出版社 PDF 抽取生字表或核心詞彙時**：不可單靠純文字抽取結果，必須轉圖進行視覺校對確認（否則 PDF 字型錯碼會污染真理辭典）。
+- [x1] **進行跨大題出題或考卷審查時**：必須執行雙向跨大題洩題碰撞檢查（否則前大題考查注音/國字，後續題幹或選項會直接洩漏正字答案）。
+- [x1] **執行 Git Stage 與 Commit 前**：嚴禁使用 `git add .` 並嚴禁提交任何 `115*/` 課習 PDF/ZIP 原檔與本機憑證（違反將導致出版社版權外洩或機密曝光）。
+
+## 4. 目前版本控制狀態
+- 分支：`main`（追蹤 `origin/main`，基於 `44673bb`）
+- 狀態：已完成重整並與遠端同步推送。
+
+## 5. 下一步建議事項
+1. 確認本機 macOS 環境的 Obsidian 專案駕駛艙實際路徑（目前 `AGENTS.md` 仍記錄舊路徑 `D:\opencode\我的筆記\g4-curriculum\專案工作流程.md`），若已遷移請更新路徑並同步本次進度。
+2. 依據教師需求，批次補充數學（南一）、國語（翰林）、社會（康軒）之期末段考題庫與各單元學習單，並擴充四年級迷思概念誘答題型至 [`docs/review-protocol.md`](./docs/review-protocol.md)。
+
+---
+
+## 6. 歷史里程碑歸檔（截至 2026-12-07）
+
+### 專案狀態
 - **目前進度**：
   - **跨平台 Google Drive 期末課習同步與全冊語料庫建置完成**：
     - 更新 [`scripts/sync_curriculum_progress.py`](./scripts/sync_curriculum_progress.py)，支援 Windows 端 Google Drive (`G:\我的雲端硬碟\115四上期末教材` / `115四上教材`) 與 macOS 雙平台自動路徑檢索。
@@ -68,7 +99,3 @@
     - **建立各科目真理辭典庫**：建立 `scripts/build_lexicon.py`，提煉出南一數、翰林國、康軒社之核心術語、課本生字、重點生詞與句型，產出 [`references/g4_genuine_textbook_lexicon.md`](./references/g4_genuine_textbook_lexicon.md) 與 `.json`，出題前作為嚴格約束真理。
     - **修正分詞滑動視窗與 Unicode \w 陷阱**：修復 Python regex `\w` 誤判中文導致語句切分失效之問題，確保自然文本與專有名詞精準匹配。
     - **全域規則與 chezmoi 同步**：同步更新至全域規則 `curriculum-review-protocol.md`、全域技能 `g4-curriculum-review` 與 OpenCode 技能，並推送到遠端儲存庫。
-
-## 下一步待辦
-1. 依據教師需求，批次補充數學（南一）、國語（翰林）、社會（康軒）之段考題庫與各單元學習單。
-2. 擴充更多典型四年級迷思概念誘答題型至 `docs/review-protocol.md`。

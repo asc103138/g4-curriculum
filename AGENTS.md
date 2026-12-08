@@ -4,26 +4,36 @@
 - **專案名稱**：g4-curriculum（國小四年級教材與試題審查生成系統）
 - **主要用途**：國小四年級（南一數學、翰林國語、康軒社會）教材、試題與學習單生成，並整合三階漏斗自我檢測審查機制（最低標準-中階-高階）。
 - **學校背景**：臺中市梧棲區中正國民小學（梧棲區中正國小）四年級
-- **Obsidian 對應筆記**：`D:\opencode\我的筆記\g4-curriculum\專案工作流程.md`（注意：本機路徑勿 commit 到公開儲存庫）
+- **主要工作目錄**：本專案根目錄（`審教材機制`）
+- **GitHub Repo**：`origin/main`
+
+## Obsidian 關聯筆記
+- **專案駕駛艙**：`g4-curriculum/專案工作流程.md`（原記錄路徑 `D:\opencode\我的筆記\g4-curriculum\專案工作流程.md`，若已遷移至 macOS Vault 請於收工時同步更新）
 
 ## 開工流程
-1. 讀取 `AGENTS.md`、`ANTIGRAVITY.md`、`handoff.md`。
-2. 讀取專案筆記或相關進度記錄。
-3. 執行 `git status` 與檢視近期 commit。
-4. 回報當前狀態與建議下一步。
-5. 不自動執行 pull / commit / push。
+1. **讀取專案規則檔與高頻教訓**：讀取 `AGENTS.md`、`ANTIGRAVITY.md`、`handoff.md`；若 `handoff.md` 內含 **Lesson 行為教訓**，優先標記並載入 `[x2]` 以上的高頻避坑規則。
+2. **讀取專案筆記**：讀取對應的 Obsidian 專案駕駛艙或相關進度記錄。
+3. **檢查版本控制狀態**：執行 `git status` 與 `git log -n 3` 檢視近期 commit。
+4. **回報現況與建議**：彙整目前進度、待辦項目，並提出建議之「下一步行動」。
+5. **安全限制**：未經使用者確認，不自動執行 pull、commit 或 push。
+
+## 開發中記憶紀律（Memory Discipline）
+1. **決策與解坑當下立即記錄（事實 Fact）**：每當敲定重要技術選型、架構取捨或解決非顯而易見的 Bug 時，立即於 `handoff.md` 的「即時決策紀錄」補記一行：`[YYYY-MM-DD] **結論** — 原因（相關檔案：path/to/file）`。
+2. **區分「事實」與「Lesson 行為教訓」**：當使用者糾正做法或發生可重複預防的踩坑時，提煉成可執行的祈使句規則，寫入 `handoff.md` 的「Lesson 行為教訓」區（`- [x1] **觸發情境**：具體該做或禁止做的動作（不這樣做的後果）。`）；若重複踩坑則直接累加計數（`[x1]` → `[x2]`）。
 
 ## 收工流程
-1. 檢查敏感資料（API Key、Token、學生真名個資等），嚴禁寫入。
-2. 更新專案進度至 `handoff.md`。
-3. 規則若有調整才更新 `AGENTS.md`。
-4. 檢查 `git status` 與 `git diff`。
-5. 只 stage 本次相關檔案（嚴禁無差別 `git add .`）。
-6. 自動執行 commit 並同步推送至線上 Git 遠端儲存庫（`git push`）。
-7. 回報同步結果。
+1. **敏感資料與資安掃描**：檢查變更檔案中是否意外夾帶 API Key、Token、密碼、Firebase Admin 憑證或學生真名個資，嚴禁寫入。
+2. **更新交接紀錄與 Obsidian 駕駛艙**：將 `handoff.md` 中「即時決策紀錄」與今日完成事項、下一步待辦同步彙整至 Obsidian 專案駕駛艙，並確認 `[xN]` Lesson 教訓已更新。
+3. **維護規則檔**：僅在專案長期固定規則或路徑發生改變時才更新 `AGENTS.md`。
+4. **檢視 Git 變更**：執行 `git status` 與 `git diff`。
+5. **精準 Stage**：只 stage 本次相關檔案（嚴禁無差別 `git add .`）。
+6. **Commit 與 Push**：產生清晰之 Commit Message，經使用者確認後執行 `git commit` 與 `git push`。
+7. **回報同步結果**：回報 Obsidian、GitHub 與專案檔案之同步狀態。
 
 ## 安全與 Git 規範
-- **嚴禁硬編碼機密**：API 金鑰、個人憑證或 Token 切勿寫入程式碼或 Markdown 文件中。
+- **回應語言**：一律使用繁體中文（台灣）。
+- **嚴禁硬編碼機密**：API 金鑰、個人憑證、密碼或 Token 切勿寫入程式碼或 Markdown 文件中。
+- **學生個資保護**：學生資料僅記錄班級代號與座號，嚴禁儲存真名。
 - **Commit 紀律**：保持每次 commit 意圖單一清晰，提交前仔細審查 diff。
 
 ## 四年級專屬審查強制規範 (Review Protocol v4.1 進度感知與爬蟲管線升級版)

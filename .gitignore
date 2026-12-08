@@ -14,8 +14,11 @@ Thumbs.db
 .env
 .env.local
 *.local.json
+credentials.json
+token.json
 .gemini/
 scratch/
+node_modules/
 
 # Large Textbook Assets & Archives (Keep local only)
 115四上數課習/
